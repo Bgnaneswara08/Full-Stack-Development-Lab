@@ -1,4 +1,6 @@
-const rawApiUrl = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
+const rawApiUrl = (
+  import.meta.env.VITE_API_URL || "https://mern-crud-backend-3f79.onrender.com"
+).replace(/\/+$/, "");
 
 export const API_URL = /^https?:\/\//i.test(rawApiUrl)
   ? rawApiUrl
