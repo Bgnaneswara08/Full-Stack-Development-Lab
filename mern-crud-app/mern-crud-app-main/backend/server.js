@@ -10,10 +10,12 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+const allowedOrigins = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean)
+    : null;
+
 app.use(cors({
-    origin: [
-        "https://full-stack-development-3gr1d4cuf-csp-ddd1.vercel.app"
-    ],
+    origin: allowedOrigins && allowedOrigins.length > 0 ? allowedOrigins : true,
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type"]
 }));
